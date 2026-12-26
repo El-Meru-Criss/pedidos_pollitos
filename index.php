@@ -1,0 +1,241 @@
+<?php
+
+require_once __DIR__ . '/app/config/database.php';
+
+$modulo = $_GET['modulo'] ?? 'inicio';
+$accion = $_GET['accion'] ?? 'index';
+
+$modulos = [
+    'inicio',
+    'clientes',
+    'cargamentos',
+    'pedidos',
+    'contenedores'
+];
+
+if (!in_array($modulo, $modulos, true)) {
+    $modulo = 'inicio';
+}
+
+$archivo = __DIR__ . '/views/' . $modulo . '/index.php';
+
+if ($modulo === 'inicio') {
+    $archivo = __DIR__ . '/views/inicio.php';
+}
+
+
+// CLIENTES
+if ($modulo === 'clientes') {
+
+    require_once __DIR__ . '/app/controllers/ClienteController.php';
+
+    $controlador = new ClienteController($pdo);
+
+    switch ($accion) {
+
+        case 'crear':
+            $archivo = __DIR__ . '/views/clientes/crear.php';
+            break;
+
+        case 'guardar':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            if ($controlador->guardar()) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $error = 'El nombre del cliente es obligatorio.';
+            $archivo = __DIR__ . '/views/clientes/crear.php';
+            break;
+
+        case 'editar':
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cliente = $controlador->editar($id)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/clientes/editar.php';
+            break;
+
+        case 'actualizar':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cliente = $controlador->editar($id)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            if ($controlador->actualizar($id)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $cliente['nombre'] = $_POST['nombre'] ?? '';
+            $cliente['telefono'] = $_POST['telefono'] ?? '';
+            $error = 'El nombre del cliente es obligatorio.';
+            $archivo = __DIR__ . '/views/clientes/editar.php';
+            break;
+
+        case 'confirmar_eliminar':
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cliente = $controlador->editar($id)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/clientes/eliminar.php';
+            break;
+
+        case 'eliminar':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cliente = $controlador->editar($id)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            if ($controlador->eliminar($id)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $error = 'No se pudo eliminar el cliente. Es posible que tenga pedidos asociados.';
+            $archivo = __DIR__ . '/views/clientes/eliminar.php';
+            break;
+
+        case 'index':
+        default:
+            $clientes = $controlador->index();
+            break;
+    }
+}
+
+
+// CARGAMENTOS
+if ($modulo === 'cargamentos') {
+
+    require_once __DIR__ . '/app/controllers/CargamentoController.php';
+
+    $controlador = new CargamentoController($pdo);
+
+    switch ($accion) {
+
+        case 'crear':
+            $archivo = __DIR__ . '/views/cargamentos/crear.php';
+            break;
+
+        case 'guardar':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $fecha = $_POST['fecha_llegada'] ?? '';
+
+            if ($controlador->guardar()) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $error = 'La fecha introducida no es válida.';
+            $archivo = __DIR__ . '/views/cargamentos/crear.php';
+            break;
+
+        case 'editar':
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cargamento = $controlador->editar($id)) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/cargamentos/editar.php';
+            break;
+
+        case 'actualizar':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cargamento = $controlador->editar($id)) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            if ($controlador->actualizar($id)) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $error = 'La fecha introducida no es válida.';
+            $cargamento['fecha_llegada'] = $_POST['fecha_llegada'] ?? '';
+            $archivo = __DIR__ . '/views/cargamentos/editar.php';
+            break;
+
+        case 'confirmar_eliminar':
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cargamento = $controlador->editar($id)) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/cargamentos/eliminar.php';
+            break;
+
+        case 'eliminar':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$cargamento = $controlador->editar($id)) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            if ($controlador->eliminar($id)) {
+                header('Location: index.php?modulo=cargamentos');
+                exit;
+            }
+
+            $error = 'No se pudo eliminar el cargamento. Es posible que tenga pedidos asociados.';
+            $archivo = __DIR__ . '/views/cargamentos/eliminar.php';
+            break;
+
+        case 'index':
+        default:
+            $cargamentos = $controlador->index();
+            break;
+    }
+}
+
+
+// Cargar vista
+if (file_exists($archivo)) {
+    require $archivo;
+} else {
+    echo 'El módulo todavía no está implementado.';
+}
