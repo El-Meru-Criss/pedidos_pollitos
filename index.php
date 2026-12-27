@@ -6,11 +6,12 @@ $modulo = $_GET['modulo'] ?? 'inicio';
 $accion = $_GET['accion'] ?? 'index';
 
 $modulos = [
-    'inicio',
-    'clientes',
-    'cargamentos',
-    'pedidos',
-    'contenedores'
+	'inicio',
+	'clientes',
+	'cargamentos',
+	'pedidos',
+	'contenedores',
+	'abonos'
 ];
 
 if (!in_array($modulo, $modulos, true)) {
@@ -415,6 +416,298 @@ if ($modulo === 'pedidos') {
     }
 }
 
+
+// ==========================================
+// MÓDULO CONTENEDORES
+// ==========================================
+
+if ($modulo === 'contenedores') {
+
+    require_once __DIR__ . '/app/controllers/ContenedorController.php';
+
+    $controlador = new ContenedorController($pdo);
+
+    switch ($accion) {
+
+        case 'detalle':
+
+            $id = filter_var(
+                $_GET['id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            $pedido = ($id !== false && $id !== null && $id > 0)
+                ? $controlador->detalle($id)
+                : null;
+
+            if (!$pedido) {
+                header('Location: index.php?modulo=contenedores');
+                exit;
+            }
+
+            $tipos = $controlador->tipos();
+
+            $archivo = __DIR__ . '/views/contenedores/detalle.php';
+
+            break;
+
+
+        case 'guardar':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=contenedores');
+                exit;
+            }
+
+            $id = filter_var(
+                $_GET['id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            $resultado = $controlador->guardarEntrega();
+
+            if ($id === false || $id === null || $id < 1) {
+                header('Location: index.php?modulo=contenedores');
+                exit;
+            }
+
+            $estado = $resultado ? 'ok' : 'error';
+
+            header(
+                'Location: index.php?modulo=contenedores&accion=detalle&id='
+                . $id . '&resultado=' . $estado
+            );
+
+            exit;
+
+
+        case 'devolver':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=contenedores');
+                exit;
+            }
+
+            $id = filter_var(
+                $_GET['id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            $resultado = $controlador->registrarDevolucion();
+
+            if ($id === false || $id === null || $id < 1) {
+                header('Location: index.php?modulo=contenedores');
+                exit;
+            }
+
+            $estado = $resultado ? 'ok' : 'error';
+
+            header(
+                'Location: index.php?modulo=contenedores&accion=detalle&id='
+                . $id . '&resultado=' . $estado
+            );
+
+            exit;
+
+
+        case 'index':
+        default:
+
+            $pedidos = $controlador->index();
+
+            $archivo = __DIR__ . '/views/contenedores/index.php';
+
+            break;
+    }
+}
+
+
+// ==========================================
+// MÓDULO ABONOS
+// ==========================================
+
+if ($modulo === 'abonos') {
+
+    require_once __DIR__ . '/app/controllers/AbonoController.php';
+
+    $controlador = new AbonoController($pdo);
+
+    switch ($accion) {
+
+        case 'detalle':
+
+            $id = filter_var(
+                $_GET['id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            $pedido = ($id !== false && $id !== null && $id > 0)
+                ? $controlador->detalle($id)
+                : null;
+
+            if (!$pedido) {
+                header('Location: index.php?modulo=abonos');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/abonos/detalle.php';
+
+            break;
+
+
+        case 'guardar':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=abonos');
+                exit;
+            }
+
+            $id = filter_var(
+                $_GET['id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            $pedidoId = filter_var(
+                $_POST['pedido_id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            if (
+                $id === false || $id === null || $id < 1 ||
+                $pedidoId !== $id
+            ) {
+                header('Location: index.php?modulo=abonos');
+                exit;
+            }
+
+            $resultado = $controlador->guardar();
+
+            $estado = $resultado ? 'ok' : 'error';
+
+            header(
+                'Location: index.php?modulo=abonos&accion=detalle&id='
+                . $id . '&resultado=' . $estado
+            );
+
+            exit;
+
+
+	// Editar un abono.
+	case 'editar_abono':
+
+	    $id = filter_var(
+	        $_GET['id'] ?? null,
+	        FILTER_VALIDATE_INT
+	    );
+
+	    $abono = ($id !== false && $id !== null && $id > 0)
+	        ? $controlador->obtenerAbono($id)
+	        : null;
+
+	    if (!$abono) {
+	        header('Location: index.php?modulo=abonos');
+	        exit;
+	    }
+
+	    $pedidos = $controlador->pedidosDisponibles();
+
+	    $archivo = __DIR__ . '/views/abonos/editar.php';
+
+	    break;
+
+
+	// Actualizar un abono.
+	case 'actualizar':
+
+	    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+	        header('Location: index.php?modulo=abonos');
+	        exit;
+	    }
+
+	    $id = filter_var(
+	        $_GET['id'] ?? null,
+	        FILTER_VALIDATE_INT
+	    );
+
+	    $abono = ($id !== false && $id !== null && $id > 0)
+	        ? $controlador->obtenerAbono($id)
+	        : null;
+
+	    if (!$abono || (int) ($_POST['abono_id'] ?? 0) !== (int) $id) {
+	        header('Location: index.php?modulo=abonos');
+	        exit;
+	    }
+
+	    $resultado = $controlador->actualizar();
+
+	    if ($resultado) {
+		$pedidoId = (int) $abono['pedido_id'];
+	        //$pedidoId = (int) $_POST['pedido_id'];
+
+	        header(
+	            'Location: index.php?modulo=abonos&accion=detalle&id='
+	            . $pedidoId . '&resultado=ok'
+	        );
+	        exit;
+	    }
+
+	    $abono = $controlador->obtenerAbono($id);
+	    $pedidos = $controlador->pedidosDisponibles();
+
+	    $error = 'No se pudo actualizar el abono. Verifica los datos.';
+
+	    $archivo = __DIR__ . '/views/abonos/editar.php';
+
+	    break;
+
+
+	// Eliminar un abono.
+	case 'eliminar':
+
+	    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+	        header('Location: index.php?modulo=abonos');
+	        exit;
+	    }
+
+	    $id = filter_var(
+	        $_GET['id'] ?? null,
+	        FILTER_VALIDATE_INT
+	    );
+
+	    $abono = ($id !== false && $id !== null && $id > 0)
+	        ? $controlador->obtenerAbono($id)
+	        : null;
+
+	    if (!$abono) {
+	        header('Location: index.php?modulo=abonos');
+	        exit;
+	    }
+
+	    $pedidoId = (int) $abono['pedido_id'];
+
+	    $resultado = $controlador->eliminar($id);
+
+	    $estado = $resultado ? 'ok' : 'error';
+
+	    header(
+	        'Location: index.php?modulo=abonos&accion=detalle&id='
+	        . $pedidoId . '&resultado=' . $estado
+	    );
+
+	    exit;
+
+
+
+        case 'index':
+        default:
+
+            $pedidos = $controlador->index();
+
+            $archivo = __DIR__ . '/views/abonos/index.php';
+
+            break;
+    }
+}
 
 
 // Cargar vista
