@@ -36,7 +36,7 @@
         .nota {
             border: 1px dashed #777;
             padding: 7px;
-            height: 3.35in;
+            height: 3.1in;
             page-break-inside: avoid;
         }
 
@@ -182,35 +182,19 @@ $grupos = array_chunk($pedidos, 9);
 
                                 <tr>
                                     <td class="etiqueta">
-                                        ABONOS:
+                                        ABONOS: 
+						$<?= number_format(
+				                      (float) $pedido['total_abonado'],
+				                      0,
+				                      ',',
+				                      '.'
+				                  ) ?>
                                     </td>
+					<td class="etiqueta">
+                                        	TOTAL:
+                                    	</td>
 
-                                    <td>
-                                        $<?= number_format(
-                                            (float) $pedido['total_abonado'],
-                                            0,
-                                            ',',
-                                            '.'
-                                        ) ?>
-                                    </td>
                                 </tr>
-
-                                <tr>
-                                    <td class="etiqueta">
-                                        TOTAL:
-                                    </td>
-
-                                    <td></td>
-                                </tr>
-
-                                <tr>
-                                    <td class="etiqueta">
-                                        SALDO:
-                                    </td>
-
-                                    <td></td>
-                                </tr>
-
                             </table>
 
                             <div class="entrega">

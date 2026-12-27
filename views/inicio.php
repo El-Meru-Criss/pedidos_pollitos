@@ -10,6 +10,10 @@
     cargamentos
 </a>
 <br>
+<a href="index.php?modulo=pedidos">
+    pedidos
+</a>
+<br>
 <a href="index.php?modulo=contenedores">
     contenedores
 </a>
