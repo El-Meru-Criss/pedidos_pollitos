@@ -233,6 +233,190 @@ if ($modulo === 'cargamentos') {
 }
 
 
+// PEDIDOS
+if ($modulo === 'pedidos') {
+
+    require_once __DIR__ . '/app/controllers/PedidoController.php';
+
+    $controlador = new PedidoController($pdo);
+
+    $filtroCargamento = filter_var(
+        $_GET['cargamento_id'] ?? null,
+        FILTER_VALIDATE_INT
+    );
+
+    if (!$filtroCargamento || $filtroCargamento < 1) {
+        $filtroCargamento = null;
+    }
+
+    switch ($accion) {
+
+        case 'crear':
+
+            $datos = $controlador->datosFormulario();
+
+            $clientes = $datos['clientes'];
+            $cargamentos = $datos['cargamentos'];
+
+            $pedido = [
+                'productos' => ['']
+            ];
+
+            $archivo = __DIR__ . '/views/pedidos/crear.php';
+            break;
+
+
+        case 'guardar':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $datos = $controlador->datosFormulario();
+
+            $clientes = $datos['clientes'];
+            $cargamentos = $datos['cargamentos'];
+
+            $pedido = [
+                'cargamento_id' => $_POST['cargamento_id'] ?? '',
+                'cliente_id' => $_POST['cliente_id'] ?? '',
+                'cantidad_pollitos' => $_POST['cantidad_pollitos'] ?? '',
+                'productos' => $_POST['productos'] ?? ['']
+            ];
+
+            if ($controlador->guardar()) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $error = 'No se pudo guardar el pedido. Verifica los datos y que el cliente no tenga ya un pedido en ese cargamento.';
+
+            $archivo = __DIR__ . '/views/pedidos/crear.php';
+            break;
+
+
+        case 'editar':
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$pedido = $controlador->editar($id)) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $datos = $controlador->datosFormulario();
+
+            $clientes = $datos['clientes'];
+            $cargamentos = $datos['cargamentos'];
+
+            $archivo = __DIR__ . '/views/pedidos/editar.php';
+            break;
+
+
+        case 'actualizar':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$pedido = $controlador->editar($id)) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $datos = $controlador->datosFormulario();
+
+            $clientes = $datos['clientes'];
+            $cargamentos = $datos['cargamentos'];
+
+            if ($controlador->actualizar($id)) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $pedido['cargamento_id'] = $_POST['cargamento_id'] ?? '';
+            $pedido['cliente_id'] = $_POST['cliente_id'] ?? '';
+            $pedido['cantidad_pollitos'] = $_POST['cantidad_pollitos'] ?? '';
+
+            $productosIngresados = $_POST['productos'] ?? [];
+
+            if (!is_array($productosIngresados)) {
+                $productosIngresados = [];
+            }
+
+            $pedido['productos'] = [];
+
+            foreach ($productosIngresados as $producto) {
+                if (is_string($producto)) {
+                    $pedido['productos'][] = [
+                        'descripcion' => $producto
+                    ];
+                }
+            }
+
+            $error = 'No se pudo actualizar el pedido. Verifica los datos y que no exista otro pedido para ese cliente en el cargamento seleccionado.';
+
+            $archivo = __DIR__ . '/views/pedidos/editar.php';
+            break;
+
+
+        case 'confirmar_eliminar':
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$pedido = $controlador->editar($id)) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/pedidos/eliminar.php';
+            break;
+
+
+        case 'eliminar':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || !$pedido = $controlador->editar($id)) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            if ($controlador->eliminar($id)) {
+                header('Location: index.php?modulo=pedidos');
+                exit;
+            }
+
+            $error = 'No se pudo eliminar el pedido. Es posible que tenga contenedores asignados y seguimiento pendiente.';
+
+            $archivo = __DIR__ . '/views/pedidos/eliminar.php';
+            break;
+
+
+        case 'index':
+        default:
+
+            $datos = $controlador->datosFormulario();
+
+            $cargamentos = $datos['cargamentos'];
+
+            $pedidos = $controlador->index($filtroCargamento);
+
+            break;
+    }
+}
+
+
+
 // Cargar vista
 if (file_exists($archivo)) {
     require $archivo;
