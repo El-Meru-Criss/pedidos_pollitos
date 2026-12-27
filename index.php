@@ -11,7 +11,8 @@ $modulos = [
 	'cargamentos',
 	'pedidos',
 	'contenedores',
-	'abonos'
+	'abonos',
+	'notitas'
 ];
 
 if (!in_array($modulo, $modulos, true)) {
@@ -704,6 +705,79 @@ if ($modulo === 'abonos') {
             $pedidos = $controlador->index();
 
             $archivo = __DIR__ . '/views/abonos/index.php';
+
+            break;
+    }
+}
+
+
+// ==========================================
+// MÓDULO NOTITAS
+// ==========================================
+
+if ($modulo === 'notitas') {
+
+    require_once __DIR__ . '/app/controllers/NotitaController.php';
+
+    $controlador = new NotitaController($pdo);
+
+    switch ($accion) {
+
+        case 'generar':
+
+            $cargamentoId = filter_var(
+                $_GET['cargamento_id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            if (
+                $cargamentoId === false ||
+                $cargamentoId === null ||
+                $cargamentoId < 1
+            ) {
+                header('Location: index.php?modulo=notitas');
+                exit;
+            }
+
+            $pedidos = $controlador->pedidos($cargamentoId);
+
+            if (empty($pedidos)) {
+                header('Location: index.php?modulo=notitas');
+                exit;
+            }
+
+            // Cargar la plantilla HTML del PDF.
+            ob_start();
+
+            require __DIR__ . '/views/notitas/pdf.php';
+
+            $html = ob_get_clean();
+
+            // Cargar Dompdf.
+            require_once __DIR__ . '/vendor/autoload.php';
+
+            $dompdf = new \Dompdf\Dompdf();
+
+            $dompdf->setPaper('letter', 'portrait');
+
+            $dompdf->loadHtml($html, 'UTF-8');
+
+            $dompdf->render();
+
+            $dompdf->stream(
+                'notitas-cargamento-' . $cargamentoId . '.pdf',
+                ['Attachment' => false]
+            );
+
+            exit;
+
+
+        case 'index':
+        default:
+
+            $cargamentos = $controlador->index();
+
+            $archivo = __DIR__ . '/views/notitas/index.php';
 
             break;
     }
