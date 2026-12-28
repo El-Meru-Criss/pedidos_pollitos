@@ -44,7 +44,25 @@
 
 <?php else: ?>
 
-    <table border="1" cellpadding="8" cellspacing="0">
+<?php
+$totalPollitos = 0;
+
+foreach ($pedidos as $pedido) {
+    $totalPollitos += (int) $pedido['cantidad_pollitos'];
+}
+?>
+
+<h3>
+    <?php if ($filtroCargamento): ?>
+        Total de pollitos del cargamento:
+    <?php else: ?>
+        Total de pollitos de todos los cargamentos:
+    <?php endif; ?>
+
+    <?= number_format($totalPollitos, 0, ',', '.') ?>
+</h3>
+
+<table border="1" cellpadding="8" cellspacing="0">
 
         <thead>
             <tr>

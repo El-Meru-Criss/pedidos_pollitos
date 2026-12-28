@@ -1,8 +1,21 @@
 <h1>Clientes</h1>
 
+<?php if (isset($_GET['importados'])): ?>
+    <p>
+        Se importaron
+        <?= (int) $_GET['importados'] ?>
+        contactos correctamente.
+    </p>
+<?php endif; ?>
+
 <p>
     <a href="index.php?modulo=clientes&accion=crear">
         Registrar nuevo cliente
+    </a>
+</p>
+<p>
+    <a href="index.php?modulo=clientes&accion=importar">
+        Importar contactos
     </a>
 </p>
 

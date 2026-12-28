@@ -76,4 +76,84 @@ class Cliente
 
         return $stmt->execute(['id' => $id]);
     }
+
+
+    // Buscar teléfonos que ya existen en la base de datos.
+    public function obtenerTelefonosExistentes(): array
+    {
+        $sql = "SELECT telefono FROM clientes WHERE telefono IS NOT NULL AND telefono <> ''";
+
+        $stmt = $this->pdo->query($sql);
+
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    // Importar varios clientes en una sola transacción.
+    public function importarVarios(array $contactos): int
+    {
+        $existentes = $this->obtenerTelefonosExistentes();
+
+        $normalizar = function (string $telefono): string {
+            return preg_replace('/\D+/', '', $telefono);
+        };
+
+        $telefonosExistentes = [];
+
+        foreach ($existentes as $telefono) {
+            $normalizado = $normalizar((string) $telefono);
+
+            if ($normalizado !== '') {
+                $telefonosExistentes[$normalizado] = true;
+            }
+        }
+
+        $insertados = 0;
+
+        $this->pdo->beginTransaction();
+
+        try {
+            $sql = "INSERT INTO clientes (nombre, telefono)
+                    VALUES (:nombre, :telefono)";
+
+            $stmt = $this->pdo->prepare($sql);
+
+            foreach ($contactos as $contacto) {
+                $nombre = trim((string) ($contacto['nombre'] ?? ''));
+                $telefono = trim((string) ($contacto['telefono'] ?? ''));
+
+                if ($nombre === '' || $telefono === '') {
+                    continue;
+                }
+
+                $normalizado = $normalizar($telefono);
+
+                if ($normalizado === '') {
+                    continue;
+                }
+
+                // Evitar duplicados existentes y dentro del mismo archivo.
+                if (isset($telefonosExistentes[$normalizado])) {
+                    continue;
+                }
+
+                $stmt->execute([
+                    'nombre' => mb_substr($nombre, 0, 150),
+                    'telefono' => mb_substr($telefono, 0, 30)
+                ]);
+
+                $telefonosExistentes[$normalizado] = true;
+                $insertados++;
+            }
+
+            $this->pdo->commit();
+
+            return $insertados;
+
+        } catch (Throwable $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+    }
+
+
 }

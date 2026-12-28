@@ -123,6 +123,86 @@ if ($modulo === 'clientes') {
             $archivo = __DIR__ . '/views/clientes/eliminar.php';
             break;
 
+
+        // Mostrar formulario de importación.
+        case 'importar':
+
+            $archivo = __DIR__ . '/views/clientes/importar.php';
+            break;
+
+
+        // Leer el archivo VCF y mostrar la vista previa.
+        case 'analizar':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $resultadoImportacion = $controlador->importarArchivo();
+
+            if (!empty($resultadoImportacion['error'])) {
+                $error = $resultadoImportacion['error'];
+                $archivo = __DIR__ . '/views/clientes/importar.php';
+                break;
+            }
+
+            $archivo = __DIR__ . '/views/clientes/previsualizar.php';
+            break;
+
+
+        // Guardar únicamente los contactos seleccionados.
+        case 'confirmar_importacion':
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $contactos = json_decode(
+                $_POST['contactos_json'] ?? '',
+                true
+            );
+
+            $seleccionados = $_POST['seleccionados'] ?? [];
+
+            if (!is_array($contactos) || !is_array($seleccionados)) {
+                header('Location: index.php?modulo=clientes');
+                exit;
+            }
+
+            $paraImportar = [];
+
+            foreach ($seleccionados as $indice) {
+                if (
+                    filter_var($indice, FILTER_VALIDATE_INT) === false ||
+                    !isset($contactos[$indice]) ||
+                    !is_array($contactos[$indice])
+                ) {
+                    continue;
+                }
+
+                $paraImportar[] = $contactos[$indice];
+            }
+
+            try {
+                $importados = $controlador->confirmarImportacion($paraImportar);
+
+                header(
+                    'Location: index.php?modulo=clientes&importados='
+                    . $importados
+                );
+                exit;
+
+            } catch (Throwable $e) {
+                error_log('Error importando contactos: ' . $e->getMessage());
+
+                $error = 'No se pudieron importar los contactos.';
+                $archivo = __DIR__ . '/views/clientes/importar.php';
+                break;
+            }
+
+
         case 'index':
         default:
             $clientes = $controlador->index();

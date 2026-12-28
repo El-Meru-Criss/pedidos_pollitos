@@ -9,32 +9,43 @@ class Pedido
         $this->pdo = $pdo;
     }
 
-    public function obtenerTodos(?int $cargamentoId = null): array
-    {
-        $sql = "SELECT
-                    p.*,
-                    c.nombre AS cliente,
-                    ca.fecha_llegada
-                FROM pedidos p
-                INNER JOIN clientes c ON p.cliente_id = c.id
-                INNER JOIN cargamentos ca ON p.cargamento_id = ca.id";
 
-        if ($cargamentoId !== null) {
-            $sql .= " WHERE p.cargamento_id = :cargamento_id";
-        }
+	public function obtenerTodos(?int $cargamentoId = null): array
+	{
+	    $sql = "SELECT
+	                p.*,
+	                c.nombre AS cliente,
+	                ca.fecha_llegada,
+	                (
+	                    SELECT SUM(p2.cantidad_pollitos)
+	                    FROM pedidos p2
+	                    WHERE p2.cargamento_id = p.cargamento_id
+	                ) AS total_pollitos_cargamento
+	            FROM pedidos p
+	            INNER JOIN clientes c
+	                ON p.cliente_id = c.id
+	            INNER JOIN cargamentos ca
+	                ON p.cargamento_id = ca.id";
 
-        $sql .= " ORDER BY ca.fecha_llegada DESC, c.nombre ASC";
+	    if ($cargamentoId !== null) {
+	        $sql .= " WHERE p.cargamento_id = :cargamento_id";
+	    }
 
-        $stmt = $this->pdo->prepare($sql);
+	    $sql .= " ORDER BY ca.fecha_llegada DESC, c.nombre ASC";
 
-        if ($cargamentoId !== null) {
-            $stmt->execute(['cargamento_id' => $cargamentoId]);
-        } else {
-            $stmt->execute();
-        }
+	    $stmt = $this->pdo->prepare($sql);
 
-        return $stmt->fetchAll();
-    }
+	    if ($cargamentoId !== null) {
+	        $stmt->execute([
+	            'cargamento_id' => $cargamentoId
+	        ]);
+	    } else {
+	        $stmt->execute();
+	    }
+
+	    return $stmt->fetchAll();
+	}
+
 
 
 	public function obtenerPorId(int $id): ?array
