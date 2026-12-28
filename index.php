@@ -23,9 +23,15 @@ if (!in_array($modulo, $modulos, true)) {
 $archivo = __DIR__ . '/views/' . $modulo . '/index.php';
 
 if ($modulo === 'inicio') {
+
+    require_once __DIR__ . '/app/controllers/InicioController.php';
+
+    $controlador = new InicioController($pdo);
+
+    $resumen = $controlador->index();
+
     $archivo = __DIR__ . '/views/inicio.php';
 }
-
 
 // CLIENTES
 if ($modulo === 'clientes') {

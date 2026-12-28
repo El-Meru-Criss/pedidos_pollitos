@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de recursos - Pedidos Pollitos</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="css/sweetalert2.min.css">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="css/animate.min.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">
+                <i class="fa-solid fa-egg text-warning"></i>
+                Pedidos Pollitos
+            </h1>
+            <p class="text-muted">Prueba de bibliotecas locales</p>
+        </div>
+
+        <!-- Bootstrap -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="card-title">
+                    1. Bootstrap
+                </h4>
+
+                <p>Si esta tarjeta tiene bordes, espacios y estilos, Bootstrap funciona.</p>
+
+                <button class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalPrueba">
+                    <i class="fa-solid fa-window-maximize"></i>
+                    Abrir modal
+                </button>
+            </div>
+        </div>
+
+        <!-- Font Awesome -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="card-title">2. Font Awesome</h4>
+
+                <div class="d-flex gap-4 fs-2">
+                    <i class="fa-solid fa-house text-primary"></i>
+                    <i class="fa-solid fa-users text-success"></i>
+                    <i class="fa-solid fa-truck text-warning"></i>
+                    <i class="fa-solid fa-egg text-danger"></i>
+                    <i class="fa-solid fa-cart-shopping text-info"></i>
+                </div>
+
+                <p class="text-muted mt-2 mb-0">
+                    Los iconos deberían aparecer correctamente.
+                </p>
+            </div>
+        </div>
+
+        <!-- SweetAlert2 -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="card-title">3. SweetAlert2</h4>
+
+                <button class="btn btn-success" onclick="probarAlerta()">
+                    <i class="fa-solid fa-bell"></i>
+                    Mostrar alerta
+                </button>
+
+                <button class="btn btn-danger" onclick="probarConfirmacion()">
+                    <i class="fa-solid fa-trash"></i>
+                    Probar confirmación
+                </button>
+            </div>
+        </div>
+
+        <!-- Animate.css -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="card-title">4. Animate.css</h4>
+
+                <div id="animacion"
+                     class="alert alert-info text-center fw-bold">
+                    ¡Las animaciones están listas!
+                </div>
+
+                <button class="btn btn-dark" onclick="probarAnimacion()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Reproducir animación
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center text-muted">
+            <small>Pedidos Pollitos · Prueba de recursos locales</small>
+        </div>
+
+    </div>
+
+    <!-- Modal Bootstrap -->
+    <div class="modal fade" id="modalPrueba" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Modal de Bootstrap</h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    ¡Bootstrap está funcionando correctamente!
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/sweetalert2.all.min.js"></script>
+
+    <script>
+        function probarAlerta() {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Funciona!',
+                text: 'SweetAlert2 está funcionando correctamente.'
+            });
+        }
+
+        function probarConfirmacion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Esta es una confirmación de prueba.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, continuar',
+                cancelButtonText: 'Cancelar'
+            });
+        }
+
+        function probarAnimacion() {
+            const elemento = document.getElementById('animacion');
+
+            elemento.classList.remove('animate__animated', 'animate__bounce');
+
+            void elemento.offsetWidth;
+
+            elemento.classList.add('animate__animated', 'animate__bounce');
+        }
+    </script>
+
+</body>
+</html>

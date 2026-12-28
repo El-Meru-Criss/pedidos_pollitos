@@ -198,7 +198,7 @@ $grupos = array_chunk($pedidos, 9);
                             </table>
 
                             <div class="entrega">
-                                R [ &nbsp; ] - T [ &nbsp; ]
+                                Canastillas [ &nbsp; ] - Guacales [ &nbsp; ]
                             </div>
 
                         </div>
