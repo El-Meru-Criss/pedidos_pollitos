@@ -63,15 +63,26 @@ $clienteBuscado = $datos['clienteBuscado'];
 
 <?php else: ?>
 
+<?php
+$totalPollitos = array_sum(
+    array_column($pedidos, 'cantidad_pollitos')
+);
+?>
+
+<h3>
+    Total de pollitos:
+    <?= number_format($totalPollitos, 0, ',', '.') ?>
+</h3>
+
     <table border="1" cellpadding="8" cellspacing="0">
 
         <thead>
             <tr>
                 <th>Fecha del cargamento</th>
                 <th>Cliente</th>
-                <th>Teléfono</th>
+                
                 <th>Pollitos</th>
-                <th>Productos</th>
+                
                 <th>Total abonos</th>
                 <th>Detalle</th>
             </tr>
@@ -90,17 +101,13 @@ $clienteBuscado = $datos['clienteBuscado'];
                         <?= htmlspecialchars($pedido['cliente']) ?>
                     </td>
 
-                    <td>
-                        <?= htmlspecialchars($pedido['telefono'] ?? '—') ?>
-                    </td>
+                    
 
                     <td>
                         <?= number_format((int) $pedido['cantidad_pollitos'], 0, ',', '.') ?>
                     </td>
 
-                    <td>
-                        <?= (int) $pedido['total_productos'] ?>
-                    </td>
+                    
 
                     <td>
                         $<?= number_format((float) $pedido['total_abonos'], 2, ',', '.') ?>
