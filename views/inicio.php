@@ -25,3 +25,7 @@
 <a href="index.php?modulo=notitas">
     Imprimir notitas
 </a>
+<br>
+<a href="index.php?modulo=historial">
+    Historial
+</a>

@@ -12,7 +12,8 @@ $modulos = [
 	'pedidos',
 	'contenedores',
 	'abonos',
-	'notitas'
+	'notitas',
+	'historial'
 ];
 
 if (!in_array($modulo, $modulos, true)) {
@@ -783,6 +784,52 @@ if ($modulo === 'notitas') {
     }
 }
 
+// ==========================================
+// MÓDULO HISTORIAL
+// ==========================================
+
+if ($modulo === 'historial') {
+
+    require_once __DIR__ . '/app/controllers/HistorialController.php';
+
+    $controlador = new HistorialController($pdo);
+
+    switch ($accion) {
+
+        case 'detalle':
+
+            $id = filter_input(
+                INPUT_GET,
+                'id',
+                FILTER_VALIDATE_INT
+            );
+
+            if (!$id || $id < 1) {
+                header('Location: index.php?modulo=historial');
+                exit;
+            }
+
+            $pedido = $controlador->detalle($id);
+
+            if (!$pedido) {
+                header('Location: index.php?modulo=historial');
+                exit;
+            }
+
+            $archivo = __DIR__ . '/views/historial/detalle.php';
+
+            break;
+
+        case 'index':
+        default:
+
+            $datos = $controlador->index();
+
+            $archivo = __DIR__ . '/views/historial/index.php';
+
+            break;
+    }
+}
 
 // Cargar vista
 if (file_exists($archivo)) {
