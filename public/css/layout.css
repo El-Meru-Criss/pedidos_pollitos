@@ -1,0 +1,314 @@
+
+/* Estructura principal */
+
+.pp-app {
+    min-height: 100vh;
+}
+
+/* Barra lateral */
+
+.pp-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: var(--pp-sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--pp-sidebar);
+    color: white;
+
+    z-index: 1030;
+    transition: width 0.25s ease, transform 0.25s ease;
+}
+
+.pp-sidebar-brand {
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 22px;
+
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.pp-sidebar-brand:hover {
+    color: white;
+}
+
+.pp-brand-icon {
+    color: #E89A56;
+    font-size: 25px;
+}
+
+.pp-brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pp-sidebar-content {
+    flex: 1;
+    padding: 20px 12px;
+    overflow-y: auto;
+}
+
+.pp-sidebar-label {
+    padding: 0 12px;
+    margin-bottom: 12px;
+
+    color: var(--pp-sidebar-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pp-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 11px 13px;
+    margin-bottom: 5px;
+
+    border-radius: var(--pp-radius-sm);
+
+    color: var(--pp-sidebar-text);
+    font-size: 14px;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.pp-sidebar-link:hover {
+    background: var(--pp-sidebar-hover);
+    color: white;
+}
+
+.pp-sidebar-link.active {
+    background: var(--pp-sidebar-active);
+    color: white;
+}
+
+.pp-sidebar-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Área principal */
+
+.pp-main {
+    min-height: 100vh;
+    margin-left: var(--pp-sidebar-width);
+    transition: margin-left 0.25s ease;
+}
+
+/* Cabecera superior */
+
+.pp-topbar {
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    background: var(--pp-surface);
+    border-bottom: 1px solid var(--pp-border);
+}
+
+.pp-topbar-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Contenido */
+
+.pp-content {
+    padding: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Fondo oscuro para menú móvil */
+
+.pp-sidebar-backdrop {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+
+    .pp-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .pp-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .pp-main {
+        margin-left: 0;
+    }
+
+    .pp-content {
+        padding: 20px;
+    }
+
+    .pp-sidebar-backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 1020;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .pp-content {
+        padding: 15px;
+    }
+
+    .pp-topbar {
+        padding: 0 16px;
+    }
+
+}
+
+
+/* Navegación inferior */
+
+.pp-sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: var(--pp-sidebar-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Menú contraído en escritorio */
+
+.pp-sidebar.collapsed {
+    width: var(--pp-sidebar-collapsed);
+}
+
+.pp-sidebar.collapsed .pp-brand-name,
+.pp-sidebar.collapsed .pp-sidebar-label,
+.pp-sidebar.collapsed .pp-sidebar-link-text,
+.pp-sidebar.collapsed .pp-sidebar-footer {
+    display: none;
+}
+
+.pp-sidebar.collapsed .pp-sidebar-brand {
+    justify-content: center;
+    padding: 0;
+}
+
+.pp-sidebar.collapsed .pp-sidebar-link {
+    justify-content: center;
+    padding: 13px 0;
+}
+
+.pp-sidebar.collapsed .pp-sidebar-link i {
+    width: auto;
+    font-size: 18px;
+}
+
+.pp-main.sidebar-collapsed {
+    margin-left: var(--pp-sidebar-collapsed);
+}
+
+/* Botón de navegación */
+
+#sidebarToggle {
+    border: 1px solid var(--pp-border);
+    background: white;
+    color: var(--pp-text);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sidebarToggle:hover {
+    background: var(--pp-primary-light);
+    color: var(--pp-primary);
+}
+
+/* En móviles el menú nunca se contrae: se oculta */
+
+@media (max-width: 991.98px) {
+
+    .pp-sidebar.collapsed {
+        width: var(--pp-sidebar-width);
+    }
+
+    .pp-sidebar.collapsed .pp-brand-name,
+    .pp-sidebar.collapsed .pp-sidebar-label,
+    .pp-sidebar.collapsed .pp-sidebar-link-text,
+    .pp-sidebar.collapsed .pp-sidebar-footer {
+        display: block;
+    }
+
+    .pp-sidebar.collapsed .pp-sidebar-brand {
+        justify-content: flex-start;
+        padding: 0 22px;
+    }
+
+    .pp-sidebar.collapsed .pp-sidebar-link {
+        justify-content: flex-start;
+        padding: 11px 13px;
+    }
+
+    .pp-sidebar.collapsed .pp-sidebar-link i {
+        width: 20px;
+        font-size: 16px;
+    }
+
+    .pp-main.sidebar-collapsed {
+        margin-left: 0;
+    }
+
+}
+
+/* Barra superior oscura */
+
+.pp-topbar {
+    background: var(--pp-sidebar);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.pp-topbar-title {
+    color: #FFFFFF;
+}
+
+.pp-topbar .text-muted {
+    color: var(--pp-sidebar-text) !important;
+}
+
+/* Botón naranja de navegación */
+
+#sidebarToggle {
+    background: var(--pp-sidebar);
+    border-color: var(--pp-primary);
+    color: #FFFFFF;
+}
+
+#sidebarToggle:hover {
+    background: var(--pp-primary-hover);
+    border-color: var(--pp-primary-hover);
+    color: #FFFFFF;
+}

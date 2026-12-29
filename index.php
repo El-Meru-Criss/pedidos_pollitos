@@ -918,8 +918,23 @@ if ($modulo === 'historial') {
 }
 
 // Cargar vista
-if (file_exists($archivo)) {
+/*if (file_exists($archivo)) {
     require $archivo;
 } else {
     echo 'El módulo todavía no está implementado.';
+}*/
+
+// Cargar vista dentro del layout general.
+if (file_exists($archivo)) {
+
+    require __DIR__ . '/views/layouts/header.php';
+
+    require $archivo;
+
+    require __DIR__ . '/views/layouts/footer.php';
+
+} else {
+
+    echo 'El módulo todavía no está implementado.';
+
 }
