@@ -1,157 +1,308 @@
 <?php
+
 $cargamentos = $resumen['cargamentos'];
 $contenedores = $resumen['contenedores'];
+
+$modulos = [
+    [
+        'nombre' => 'Clientes',
+        'descripcion' => 'Administrar clientes y contactos',
+        'icono' => 'fa-users',
+        'url' => 'index.php?modulo=clientes'
+    ],
+    [
+        'nombre' => 'Cargamentos',
+        'descripcion' => 'Gestionar fechas de llegada',
+        'icono' => 'fa-calendar-days',
+        'url' => 'index.php?modulo=cargamentos'
+    ],
+    [
+        'nombre' => 'Pedidos',
+        'descripcion' => 'Registrar y consultar pedidos',
+        'icono' => 'fa-clipboard-list',
+        'url' => 'index.php?modulo=pedidos'
+    ],
+    [
+        'nombre' => 'Abonos',
+        'descripcion' => 'Consultar pagos de clientes',
+        'icono' => 'fa-wallet',
+        'url' => 'index.php?modulo=abonos'
+    ],
+    [
+        'nombre' => 'Contenedores',
+        'descripcion' => 'Gestionar entregas y devoluciones',
+        'icono' => 'fa-box',
+        'url' => 'index.php?modulo=contenedores'
+    ],
+    [
+        'nombre' => 'Historial',
+        'descripcion' => 'Consultar registros anteriores',
+        'icono' => 'fa-clock-rotate-left',
+        'url' => 'index.php?modulo=historial'
+    ],
+    [
+        'nombre' => 'Notitas',
+        'descripcion' => 'Preparar e imprimir pedidos',
+        'icono' => 'fa-print',
+        'url' => 'index.php?modulo=notitas'
+    ]
+];
+
 ?>
 
-<h1>Panel principal</h1>
+<!-- Bienvenida -->
 
-<p>Bienvenido al sistema de pedidos de pollitos.</p>
+<!-- Accesos a módulos -->
 
-<hr>
 
-<h2>Resumen de próximos cargamentos</h2>
+<!-- Accesos a módulos -->
+<section class="mb-5">
 
-<?php if (empty($cargamentos)): ?>
+    <div class="pp-section-heading">
+        <div>
+            <h2>Módulos del sistema</h2>
+            <p>Accede rápidamente a las diferentes operaciones.</p>
+        </div>
+    </div>
 
-    <p>No hay cargamentos programados para hoy o fechas posteriores.</p>
+    <div class="row g-3">
 
-<?php else: ?>
+        <?php foreach ($modulos as $item): ?>
 
-    <p>
-        Se muestran los próximos
-        <?= count($cargamentos) ?>
-        cargamentos.
-    </p>
+            <div class="col-6 col-md-4 col-xl-3">
 
-    <table border="1" cellpadding="8" cellspacing="0">
+                <a href="<?= htmlspecialchars($item['url']) ?>"
+                   class="text-decoration-none text-dark">
 
-        <thead>
-            <tr>
-                <th>Fecha de llegada</th>
-                <th>Pedidos</th>
-                <th>Pollitos encargados</th>
-                <th>Acción</th>
-            </tr>
-        </thead>
+                    <div class="card h-100 text-center pp-module-card">
 
-        <tbody>
+                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
 
-            <?php foreach ($cargamentos as $cargamento): ?>
+                            <i class="fa-solid <?= htmlspecialchars($item['icono']) ?> pp-module-icon"></i>
 
-                <tr>
-                    <td>
-                        <?= htmlspecialchars($cargamento['fecha_llegada']) ?>
-                    </td>
+                            <p class="card-text text-muted mb-0">
+                                <?= htmlspecialchars($item['descripcion']) ?>
+                            </p>
 
-                    <td>
-                        <?= number_format((int) $cargamento['total_pedidos'], 0, ',', '.') ?>
-                    </td>
+                        </div>
 
-                    <td>
-                        <strong>
-                            <?= number_format((int) $cargamento['total_pollitos'], 0, ',', '.') ?>
-                        </strong>
-                    </td>
+                        <div class="card-footer bg-white">
+                            <h5 class="card-title mb-0">
+                                <?= htmlspecialchars($item['nombre']) ?>
+                            </h5>
+                        </div>
 
-                    <td>
-                        <a href="index.php?modulo=pedidos&cargamento_id=<?= (int) $cargamento['id'] ?>">
-                            Ver pedidos
-                        </a>
-                    </td>
-                </tr>
+                    </div>
 
-            <?php endforeach; ?>
+                </a>
 
-        </tbody>
+            </div>
 
-    </table>
+        <?php endforeach; ?>
 
-<?php endif; ?>
+    </div>
 
-<hr>
+</section>
 
-<h2>Contenedores pendientes de devolución</h2>
 
-<p>
-    Total pendiente:
-    <strong>
-        <?= number_format($resumen['total_contenedores'], 0, ',', '.') ?>
-    </strong>
-</p>
 
-<?php if (empty($contenedores)): ?>
 
-    <p>No hay contenedores pendientes de devolución.</p>
+<!-- Resumen operativo -->
+<section class="mb-5">
 
-<?php else: ?>
+    <div class="pp-section-heading">
+        <div>
+            <h2>Resumen operativo</h2>
+            <p>Información de próximos cargamentos y contenedores pendientes.</p>
+        </div>
+    </div>
 
-    <table border="1" cellpadding="8" cellspacing="0">
+    <div class="row g-3">
 
-        <thead>
-            <tr>
-                <th>Tipo de contenedor</th>
-                <th>Cantidad pendiente</th>
-            </tr>
-        </thead>
+        <!-- Próximos cargamentos -->
+	<div class="col-12 col-xl-6">
 
-        <tbody>
+	    <div class="card h-100">
 
-            <?php foreach ($contenedores as $contenedor): ?>
+	        <div class="card-header bg-white py-3">
+	            <h5 class="mb-0">
+	                <i class="fa-solid fa-calendar-days me-2 pp-icon-primary"></i>
+	                Próximo cargamento
+	            </h5>
+	        </div>
 
-                <tr>
-                    <td>
-                        <?= htmlspecialchars($contenedor['tipo']) ?>
-                    </td>
+	        <div class="card-body">
 
-                    <td>
-                        <?= number_format((int) $contenedor['pendiente'], 0, ',', '.') ?>
-                    </td>
-                </tr>
+	            <?php if (empty($cargamentos)): ?>
 
-            <?php endforeach; ?>
+	                <div class="text-center text-muted py-4">
+	                    No hay próximos cargamentos registrados.
+	                </div>
 
-        </tbody>
+	            <?php else: ?>
 
-    </table>
+	                <?php $cargamento = $cargamentos[0]; ?>
 
-<?php endif; ?>
+	                <div class="text-center mb-4">
 
-<p>
-    <a href="index.php?modulo=contenedores">
-        Consultar contenedores
-    </a>
-</p>
+	                    <div class="text-muted small">Fecha de llegada</div>
 
-<hr>
+	                    <h2 class="display-5 fw-bold pp-text-primary mb-0">
+	                        <?= htmlspecialchars($cargamento['fecha_llegada']) ?>
+	                    </h2>
 
-<h2>Módulos del sistema</h2>
+	                    <span class="text-muted small">Información del cargamento</span>
 
-<ul>
-    <li>
-        <a href="index.php?modulo=clientes">Clientes</a>
-    </li>
+	                </div>
 
-    <li>
-        <a href="index.php?modulo=cargamentos">Cargamentos</a>
-    </li>
+	                <div class="row text-center g-3">
 
-    <li>
-        <a href="index.php?modulo=pedidos">Pedidos</a>
-    </li>
+	                    <div class="col-6 border-end">
+	                        <div class="text-muted small mb-2">Pedidos</div>
+	                        <h3 class="pp-text-primary mb-0">
+	                            <?= (int)$cargamento['total_pedidos'] ?>
+	                        </h3>
+	                    </div>
 
-    <li>
-        <a href="index.php?modulo=contenedores">Contenedores</a>
-    </li>
+	                    <div class="col-6">
+	                        <div class="text-muted small mb-2">Pollitos</div>
+	                        <h3 class="pp-text-primary mb-0">
+	                            <?= (int)$cargamento['total_pollitos'] ?>
+	                        </h3>
+	                    </div>
 
-    <li>
-        <a href="index.php?modulo=abonos">Abonos</a>
-    </li>
+	                </div>
 
-    <li>
-        <a href="index.php?modulo=notitas">Imprimir notitas</a>
-    </li>
+	            <?php endif; ?>
 
-    <li>
-        <a href="index.php?modulo=historial">Historial</a>
-    </li>
-</ul>
+	        </div>
+
+	        <div class="card-footer bg-white">
+	            <a href="index.php?modulo=pedidos" class="btn btn-primary w-100">
+	                <i class="fa-solid fa-arrow-right me-1"></i>
+	                Ver pedidos
+	            </a>
+	        </div>
+
+	    </div>
+
+	</div>
+
+
+        <!-- Contenedores pendientes -->
+        <div class="col-12 col-xl-6">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-white py-3">
+
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-box me-2 pp-icon-primary"></i>
+                        Contenedores pendientes
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="text-center mb-4">
+
+                        <div class="text-muted small">
+                            Total pendiente de devolución
+                        </div>
+
+                        <h2 class="display-5 fw-bold pp-text-primary mb-0">
+
+                            <?= number_format(
+                                (int) $resumen['total_contenedores'],
+                                0,
+                                ',',
+                                '.'
+                            ) ?>
+
+                        </h2>
+
+                        <span class="text-muted small">
+                            Contenedores
+                        </span>
+
+                    </div>
+
+                    <div class="row text-center g-3">
+
+                        <?php
+                        $cantidadesContenedores = [
+                            'GUACAL' => 0,
+                            'CANASTILLA' => 0
+                        ];
+
+                        foreach ($contenedores as $contenedor) {
+
+                            $tipo = strtoupper($contenedor['tipo']);
+
+                            if (array_key_exists($tipo, $cantidadesContenedores)) {
+                                $cantidadesContenedores[$tipo] =
+                                    (int) $contenedor['pendiente'];
+                            }
+
+                        }
+                        ?>
+
+                        <div class="col-6 border-end">
+
+                            <div class="text-muted small mb-2">
+                                Guacales
+                            </div>
+
+                            <h3 class="pp-text-primary mb-0">
+                                <?= number_format(
+                                    $cantidadesContenedores['GUACAL'],
+                                    0,
+                                    ',',
+                                    '.'
+                                ) ?>
+                            </h3>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <div class="text-muted small mb-2">
+                                Canastillas
+                            </div>
+
+                            <h3 class="pp-text-primary mb-0">
+                                <?= number_format(
+                                    $cantidadesContenedores['CANASTILLA'],
+                                    0,
+                                    ',',
+                                    '.'
+                                ) ?>
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-white">
+
+                    <a href="index.php?modulo=contenedores"
+                       class="btn btn-primary w-100">
+
+                        <i class="fa-solid fa-arrow-right me-1"></i>
+                        Consultar contenedores
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+

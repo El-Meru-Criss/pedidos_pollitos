@@ -1,0 +1,228 @@
+
+/* =====================================
+   BIENVENIDA
+===================================== */
+
+.pp-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(110deg, #FFF1E5, #FBE5D4);
+    border: 1px solid #F4DDCB;
+    border-radius: var(--pp-radius);
+
+    padding: 25px 30px;
+}
+
+.pp-welcome h1 {
+    font-size: 1.65rem;
+    margin-bottom: 5px;
+}
+
+.pp-welcome p {
+    margin: 0;
+}
+
+.pp-welcome-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+    background: #FFFFFF;
+
+    color: var(--pp-primary);
+    font-size: 30px;
+}
+
+
+/* =====================================
+   ENCABEZADOS DE SECCIÓN
+===================================== */
+
+.pp-section-heading {
+    margin-bottom: 18px;
+}
+
+.pp-section-heading h2 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.pp-section-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+
+/* =====================================
+   TARJETAS DE MÓDULOS
+===================================== */
+
+.pp-module-card {
+    min-height: 170px;
+    border-color: var(--pp-border);
+    border-radius: var(--pp-radius);
+
+    box-shadow: var(--pp-shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.pp-module-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--pp-primary);
+    box-shadow: 0 7px 20px rgba(37, 35, 33, 0.08);
+}
+
+.pp-module-icon {
+    font-size: 32px;
+    color: var(--pp-primary);
+    margin-bottom: 18px;
+}
+
+.pp-module-card .card-body {
+    padding: 24px 16px;
+}
+
+.pp-module-card .card-text {
+    font-size: 13px;
+}
+
+.pp-module-card .card-footer {
+    padding: 13px;
+    border-top: 1px solid var(--pp-border);
+}
+
+.pp-module-card .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--pp-text);
+}
+
+.pp-module-card:hover .card-title {
+    color: var(--pp-primary);
+}
+
+
+
+/* =====================================
+   RESUMEN DE CARGAMENTOS
+===================================== */
+
+.pp-number-highlight {
+    color: var(--pp-primary-hover);
+}
+
+.pp-card-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   CONTENEDORES
+===================================== */
+
+.pp-container-total {
+    display: flex;
+    flex-direction: column;
+
+    padding: 15px;
+
+    background: var(--pp-primary-light);
+    border-radius: var(--pp-radius-sm);
+
+    margin-bottom: 18px;
+}
+
+.pp-container-total span {
+    color: var(--pp-text-muted);
+    font-size: 13px;
+}
+
+.pp-container-total strong {
+    color: var(--pp-primary-hover);
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.pp-container-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pp-container-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--pp-border);
+
+    font-size: 14px;
+}
+
+.pp-container-item strong {
+    font-size: 15px;
+}
+
+.pp-container-item-icon {
+    color: var(--pp-primary);
+}
+
+
+/* =====================================
+   ESTADOS VACÍOS
+===================================== */
+
+.pp-empty-state {
+    padding: 25px 12px;
+}
+
+.pp-empty-state strong {
+    display: block;
+    color: var(--pp-text);
+    margin-bottom: 7px;
+}
+
+.pp-empty-state p {
+    font-size: 13px;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 575.98px) {
+
+    .pp-welcome {
+        padding: 20px;
+    }
+
+    .pp-welcome h1 {
+        font-size: 1.35rem;
+    }
+
+    .pp-welcome-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+    .pp-module-card {
+        min-height: 150px;
+        padding: 16px;
+    }
+
+}

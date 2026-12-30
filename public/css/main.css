@@ -90,3 +90,13 @@ p {
     background: var(--pp-primary-light);
     color: var(--pp-text);
 }
+
+/* Color principal del proyecto */
+
+.pp-text-primary {
+    color: var(--pp-primary) !important;
+}
+
+.pp-icon-primary {
+    color: var(--pp-primary) !important;
+}

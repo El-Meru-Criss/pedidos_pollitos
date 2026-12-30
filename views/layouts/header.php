@@ -38,6 +38,9 @@ $tituloPagina = $titulos[$modulo] ?? 'Pedidos Pollitos';
     <link rel="stylesheet" href="public/css/main.css">
     <link rel="stylesheet" href="public/css/layout.css">
     <link rel="stylesheet" href="public/css/components.css">
+	<?php if ($modulo === 'inicio'): ?>
+	    <link rel="stylesheet" href="public/css/modules/inicio.css">
+	<?php endif; ?>
 </head>
 
 <body>
