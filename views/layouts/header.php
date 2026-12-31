@@ -55,35 +55,42 @@ $tituloPagina = $titulos[$modulo] ?? 'Pedidos Pollitos';
     <main class="pp-main" id="ppMain">
 
         <!-- Cabecera superior -->
-        <header class="pp-topbar">
+	<!-- Navbar superior -->
+	<nav class="navbar pp-topbar w-100">
 
-            <div class="d-flex align-items-center gap-3">
+	    <div class="container-fluid">
 
-                <button
-                    type="button"
-                    class="btn btn-light"
-                    id="sidebarToggle"
-                    aria-label="Mostrar u ocultar menú"
-                    aria-controls="ppSidebar"
-                    aria-expanded="true"
-                >
-                    <i class="fa-solid fa-bars"></i>
-                </button>
+	        <div class="d-flex align-items-center gap-3">
 
-                <span class="pp-topbar-title">
-                    <?= htmlspecialchars($tituloPagina) ?>
-                </span>
+	            <button
+	                type="button"
+	                class="btn"
+	                id="sidebarToggle"
+	                aria-label="Mostrar u ocultar menú"
+	                aria-controls="ppSidebar"
+	                aria-expanded="true"
+	            >
+	                <i class="fa-solid fa-bars"></i>
+	            </button>
 
-            </div>
+	            <span class="pp-topbar-title">
+	                <?= htmlspecialchars($tituloPagina) ?>
+	            </span>
 
-            <div class="d-flex align-items-center gap-2">
-                <span class="text-muted small d-none d-sm-inline">
-                    <i class="fa-solid fa-egg me-1"></i>
-                    Pedidos Pollitos
-                </span>
-            </div>
+	        </div>
 
-        </header>
+	        <div class="d-flex align-items-center gap-2">
+
+	            <span class="text-muted small d-none d-sm-inline">
+	                <i class="fa-solid fa-egg me-1"></i>
+	                Pedidos Pollitos
+	            </span>
+
+	        </div>
+
+	    </div>
+
+	</nav>
 
         <!-- Contenido de cada módulo -->
         <div class="pp-content">

@@ -96,7 +96,7 @@ if ($modulo === 'clientes') {
             $archivo = __DIR__ . '/views/clientes/editar.php';
             break;
 
-        case 'confirmar_eliminar':
+        /*case 'confirmar_eliminar':
             $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
             if (!$id || !$cliente = $controlador->editar($id)) {
@@ -105,7 +105,7 @@ if ($modulo === 'clientes') {
             }
 
             $archivo = __DIR__ . '/views/clientes/eliminar.php';
-            break;
+            break;*/
 
         case 'eliminar':
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -209,10 +209,18 @@ if ($modulo === 'clientes') {
             }
 
 
-        case 'index':
-        default:
-            $clientes = $controlador->index();
-            break;
+		case 'index':
+		default:
+
+		    $datos = $controlador->index();
+
+		    $clientes = $datos['clientes'];
+		    $totalClientes = $datos['total'];
+		    $paginaActual = $datos['pagina'];
+		    $totalPaginas = $datos['totalPaginas'];
+		    $busqueda = $datos['busqueda'];
+
+		    break;
     }
 }
 

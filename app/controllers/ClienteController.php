@@ -11,11 +11,35 @@ class ClienteController
         $this->modelo = new Cliente($pdo);
     }
 
-    // Mostrar todos los clientes
-    public function index(): array
-    {
-        return $this->modelo->obtenerTodos();
-    }
+	// Mostrar clientes paginados y permitir búsqueda.
+	public function index(): array
+	{
+	    $limite = 25;
+
+	    $busqueda = trim($_GET['buscar'] ?? '');
+
+	    $total = $this->modelo->contarBusqueda($busqueda);
+
+	    $totalPaginas = max(1, (int) ceil($total / $limite));
+
+	    $pagina = max(1, (int) ($_GET['pagina'] ?? 1));
+
+	    $pagina = min($pagina, $totalPaginas);
+
+	    $offset = ($pagina - 1) * $limite;
+
+	    return [
+	        'clientes' => $this->modelo->obtenerPaginados(
+	            $busqueda,
+	            $limite,
+	            $offset
+	        ),
+	        'total' => $total,
+	        'pagina' => $pagina,
+	        'totalPaginas' => $totalPaginas,
+	        'busqueda' => $busqueda
+	    ];
+	}
 
     // Mostrar formulario de creación
     public function crear(): void

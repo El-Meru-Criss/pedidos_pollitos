@@ -19,6 +19,55 @@ class Cliente
         return $stmt->fetchAll();
     }
 
+	// Obtener clientes paginados con búsqueda opcional.
+	public function obtenerPaginados(
+	    string $busqueda,
+	    int $limite,
+	    int $offset
+	): array {
+
+	    $sql = "SELECT id, nombre, telefono
+	            FROM clientes
+	            WHERE nombre LIKE :nombre
+	               OR telefono LIKE :telefono
+	            ORDER BY nombre ASC
+	            LIMIT :limite OFFSET :offset";
+
+	    $stmt = $this->pdo->prepare($sql);
+
+	    $termino = '%' . $busqueda . '%';
+
+	    $stmt->bindValue(':nombre', $termino, PDO::PARAM_STR);
+	    $stmt->bindValue(':telefono', $termino, PDO::PARAM_STR);
+	    $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+	    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+	    $stmt->execute();
+
+	    return $stmt->fetchAll();
+	}
+
+	// Contar clientes que coinciden con la búsqueda.
+	public function contarBusqueda(string $busqueda): int
+	{
+	    $sql = "SELECT COUNT(*)
+	            FROM clientes
+	            WHERE nombre LIKE :nombre
+	               OR telefono LIKE :telefono";
+
+	    $stmt = $this->pdo->prepare($sql);
+
+	    $termino = '%' . $busqueda . '%';
+
+	    $stmt->execute([
+	        'nombre' => $termino,
+	        'telefono' => $termino
+	    ]);
+
+	    return (int) $stmt->fetchColumn();
+	}
+
+
     // Obtener un cliente por su ID
     public function obtenerPorId(int $id): ?array
     {
